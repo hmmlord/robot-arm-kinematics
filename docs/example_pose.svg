@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400" viewBox="0 0 400 400">
+  <rect width="100%" height="100%" fill="#f8f9fb"/>
+  <circle cx="200.0" cy="200.0" r="180.0" fill="none" stroke="#ced4da" stroke-dasharray="4 4"/>
+  <line x1="200.0" y1="200.0" x2="299.2" y2="187.2" stroke="#3b5bdb" stroke-width="8" stroke-linecap="round"/>
+  <line x1="299.2" y1="187.2" x2="320.0" y2="110.0" stroke="#f08c00" stroke-width="6" stroke-linecap="round"/>
+  <circle cx="200.0" cy="200.0" r="8" fill="#212529"/>
+  <circle cx="299.2" cy="187.2" r="6" fill="#212529"/>
+  <circle cx="320.0" cy="110.0" r="5" fill="#e03131"/>
+  <text x="10" y="20" font-family="sans-serif" font-size="13">theta1=7.3°  theta2=67.6°</text>
+</svg>
