@@ -24,6 +24,13 @@ cos(θ2) = (x² + y² − l1² − l2²) / (2·l1·l2)
 
 The sign of θ2 selects elbow-up or elbow-down. The code clamps `cos(θ2)` into [-1, 1] so rounding errors at the edge of the workspace don't crash the solver.
 
+## Conventions and gotchas
+
+- **Angles** are in radians in the Python API; the command line tool and the SVG label print degrees. θ1 is measured counter-clockwise from the +x axis, and θ2 is measured relative to link 1, so θ2 = 0 is a straight arm.
+- **"Elbow-up" is about the sign of θ2, not screen height.** `elbow_up=True` (the default) returns θ2 ≥ 0, which puts the elbow *clockwise* of the base-to-target line. For a target on the right, such as (1.2, 0.9), that is the *lower* elbow; `elbow_up=False` (CLI: `--elbow-down`) gives the higher one. For a target on the left, up and down match the names.
+- **Angles are not wrapped or limited.** θ1 can fall outside [−180°, 180°]; `inverse(-1.2, -0.1)` returns θ1 ≈ −216.5°. Normalise it before sending it to a real joint.
+- **A straight line can leave the workspace** even when both ends are reachable. With the default links, moving from (0.5, 0) to (−0.5, 0) passes through the dead zone, so `trajectory` raises `UnreachableError` and returns no partial path.
+
 ## Usage
 
 ```bash
